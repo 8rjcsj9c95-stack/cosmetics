@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumé — декоративті косметика</title>
+  <meta name="description" content="Lumé — күнделікті сән мен ерекше сәттерге арналған декоративті косметика: ерін далабы, көз бояуы, тон кремі және тырнақ лагы.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #fffaf8;
+  --tint: #faeeee;
+  --ink: #2a1d22;
+  --muted: #7a6a70;
+  --accent: #d4577a;
+  --accent-dark: #a93a5a;
+  --line: #f0dfe3;
+  --radius: 22px;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+ul { list-style: none; }
+
+.container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.section { padding: 96px 0; }
+.section--tint { background: var(--tint); }
+.section__head { margin-bottom: 48px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; }
+h1 { font-size: clamp(2.8rem, 6vw, 5rem); }
+h1 em { color: var(--accent); font-style: italic; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: 1.5rem; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 46ch; margin-top: 20px; }
+.muted { color: var(--muted); font-size: .95rem; }
+
+/* Buttons */
+.btn { display: inline-block; padding: 14px 30px; border-radius: 999px; font-weight: 600; transition: transform .2s, background .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn--primary { background: var(--accent); color: #fff; box-shadow: 0 10px 24px -10px var(--accent); }
+.btn--primary:hover { background: var(--accent-dark); }
+.btn--ghost { border: 1.5px solid var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: #fff; }
+.btn--small { padding: 9px 18px; font-size: .9rem; background: var(--ink); color: #fff; }
+.btn--small:hover { background: var(--accent); }
+.btn--light { background: #fff; color: var(--accent-dark); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Header */
+.header { position: sticky; top: 0; z-index: 50; background: rgba(255, 250, 248, .85); backdrop-filter: blur(12px); transition: box-shadow .3s; }
+.header.is-scrolled { box-shadow: 0 1px 0 var(--line); }
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+.logo { font-family: var(--serif); font-size: 1.9rem; font-weight: 600; letter-spacing: .02em; }
+.nav { display: flex; gap: 32px; font-size: .95rem; }
+.nav a { position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 1.5px; background: var(--accent); transition: width .25s; }
+.nav a:hover::after { width: 100%; }
+.header__actions { display: flex; align-items: center; gap: 14px; }
+.cart { position: relative; padding: 6px; }
+.cart__count { position: absolute; top: -4px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #fff; font-size: .7rem; font-weight: 600; display: grid; place-items: center; transition: transform .2s; }
+.cart__count.bump { transform: scale(1.4); }
+.burger { display: none; width: 36px; height: 36px; position: relative; }
+.burger span { position: absolute; left: 7px; right: 7px; height: 2px; background: var(--ink); transition: .25s; }
+.burger span:first-child { top: 13px; }
+.burger span:last-child { top: 21px; }
+.burger[aria-expanded="true"] span:first-child { top: 17px; transform: rotate(45deg); }
+.burger[aria-expanded="true"] span:last-child { top: 17px; transform: rotate(-45deg); }
+
+/* Hero */
+.hero { padding: 64px 0 80px; overflow: hidden; }
+.hero__inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.stats { display: flex; gap: 40px; margin-top: 48px; }
+.stats strong { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1; }
+.stats span { font-size: .85rem; color: var(--muted); }
+
+.hero__visual { position: relative; height: 520px; display: grid; place-items: center; }
+.blob { position: absolute; inset: 20px; border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%; background: var(--accent); opacity: .18; transition: background .5s; animation: morph 10s ease-in-out infinite; }
+@keyframes morph {
+  50% { border-radius: 58% 42% 40% 60% / 45% 58% 42% 55%; transform: rotate(8deg); }
+}
+.lipstick { position: relative; width: 84px; display: flex; flex-direction: column; align-items: center; animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-12px); } }
+.lipstick__bullet { width: 56px; height: 120px; background: var(--accent); border-radius: 28px 28px 4px 4px; clip-path: polygon(0 28%, 50% 0, 100% 18%, 100% 100%, 0 100%); transition: background .4s; }
+.lipstick__cap { width: 70px; height: 24px; background: linear-gradient(90deg, #c9a15c, #f3dc9c, #c9a15c); border-radius: 3px; }
+.lipstick__body { width: 84px; height: 170px; background: linear-gradient(90deg, #1d1417, #4a3840 45%, #1d1417); border-radius: 4px 4px 14px 14px; margin-top: 3px; }
+.shade-card { position: absolute; bottom: 0; right: 0; background: #fff; padding: 18px 22px; border-radius: var(--radius); box-shadow: 0 24px 50px -24px rgba(80, 30, 50, .35); }
+.shade-card__label { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.shade-card__name { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; margin: 2px 0 12px; }
+.swatches { display: flex; gap: 10px; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; background: var(--c); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--line); transition: transform .2s, box-shadow .2s; }
+.swatch:hover { transform: scale(1.12); }
+.swatch.is-active { box-shadow: 0 0 0 2px var(--ink); }
+
+/* Marquee */
+.marquee { background: var(--ink); color: #fff; overflow: hidden; padding: 16px 0; }
+.marquee__track { display: flex; width: max-content; gap: 40px; font-family: var(--serif); font-size: 1.6rem; font-style: italic; animation: scroll 24s linear infinite; }
+.marquee__track span:nth-child(even) { color: var(--accent); }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* Grid & cards */
+.grid { display: grid; gap: 24px; }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.card { background: #fff; border-radius: var(--radius); padding: 24px; transition: transform .3s, box-shadow .3s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -26px rgba(80, 30, 50, .4); }
+
+.cat { background: linear-gradient(160deg, var(--a), var(--b)); min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end; }
+.cat__icon { font-size: 2.4rem; margin-bottom: auto; }
+.cat p { font-size: .9rem; opacity: .8; }
+
+.product__img { position: relative; height: 240px; border-radius: 16px; background: linear-gradient(150deg, var(--c2), var(--c1)); display: grid; place-items: center; margin-bottom: 20px; overflow: hidden; }
+.tag { position: absolute; top: 14px; left: 14px; background: #fff; font-size: .72rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+.shape { display: block; background: rgba(255, 255, 255, .85); box-shadow: 0 14px 30px -10px rgba(0, 0, 0, .25); transition: transform .4s; }
+.product:hover .shape { transform: scale(1.08) rotate(-4deg); }
+.shape--lip { width: 46px; height: 130px; border-radius: 8px 8px 12px 12px; }
+.shape--eye { width: 130px; height: 130px; border-radius: 24px; background: conic-gradient(#fff, #f3e8ff, #fff, #e4d4f8, #fff); }
+.shape--face { width: 110px; height: 110px; border-radius: 50%; border: 10px solid rgba(255, 255, 255, .9); background: rgba(255, 255, 255, .45); }
+.product h3 { margin-bottom: 4px; }
+.product__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+.price { font-weight: 600; font-size: 1.1rem; }
+
+/* Why */
+.why { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; }
+.why__list { display: grid; gap: 28px; }
+.why__list li { display: flex; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.num { font-family: var(--serif); font-size: 2.4rem; color: var(--accent); line-height: 1; }
+.why__list p { color: var(--muted); margin-top: 6px; }
+
+/* Slider */
+.slider { position: relative; max-width: 720px; margin-inline: auto; text-align: center; min-height: 220px; }
+.slide { position: absolute; inset: 0 0 50px; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.slide.is-active { opacity: 1; pointer-events: auto; }
+.slide p { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.3; }
+.slide span { display: block; margin-top: 18px; color: var(--muted); font-size: .95rem; }
+.slider__dots { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #dcc6cc; transition: .3s; }
+.dot.is-active { background: var(--accent); width: 26px; border-radius: 6px; }
+
+/* CTA */
+.cta { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; border-radius: 32px; padding: 72px 24px; text-align: center; }
+.cta p { opacity: .9; margin-top: 10px; }
+.form { display: flex; gap: 10px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+.form input { width: min(360px, 100%); padding: 14px 22px; border-radius: 999px; border: 0; font: inherit; color: var(--ink); }
+.form__msg { min-height: 1.5em; margin-top: 14px; font-weight: 500; }
+
+/* Footer */
+.footer { padding: 40px 0; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+.footer__inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer .logo { color: var(--ink); }
+.footer__links { display: flex; gap: 20px; }
+.footer__links a:hover { color: var(--accent); }
+
+/* Toast */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 30px); background: var(--ink); color: #fff; padding: 12px 24px; border-radius: 999px; font-size: .9rem; opacity: 0; pointer-events: none; transition: .3s; z-index: 100; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .grid--3 { grid-template-columns: 1fr; }
+  .hero__inner, .why { grid-template-columns: 1fr; }
+  .hero__visual { height: 460px; }
+  .section { padding: 72px 0; }
+}
+@media (max-width: 720px) {
+  .burger { display: block; }
+  .nav { position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); padding: 8px 20px 20px; border-bottom: 1px solid var(--line); transform: translateY(-12px); opacity: 0; pointer-events: none; transition: .25s; }
+  .nav.open { transform: none; opacity: 1; pointer-events: auto; }
+  .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .stats { gap: 24px; }
+  .shade-card { right: 50%; transform: translateX(50%); width: max-content; }
+}
+@media (max-width: 480px) {
+  .grid--4 { grid-template-columns: 1fr; }
+  .cat { min-height: 160px; }
+  .slider { min-height: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">Lumé</a>
+      <nav class="nav" id="nav" aria-label="Негізгі мәзір">
+        <a href="#collections">Коллекциялар</a>
+        <a href="#bestsellers">Хиттер</a>
+        <a href="#why">Артықшылықтар</a>
+        <a href="#reviews">Пікірлер</a>
+        <a href="#subscribe">Байланыс</a>
+      </nav>
+      <div class="header__actions">
+        <button class="cart" id="cartBtn" aria-label="Себет">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart__count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Мәзірді ашу" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text reveal">
+          <p class="eyebrow">Жаңа коллекция · Қыс 2026</p>
+          <h1>Өз реңкіңді <em>тап</em>, өзіңше жарқыра</h1>
+          <p class="lead">Lumé — жұмсақ текстурасы бар, күні бойы төзімді декоративті косметика. Қатаң ережесіз, тек сенің стиліңе арналған.</p>
+          <div class="hero__cta">
+            <a href="#bestsellers" class="btn btn--primary">Таңдау</a>
+            <a href="#collections" class="btn btn--ghost">Коллекциялар</a>
+          </div>
+          <ul class="stats">
+            <li><strong>40+</strong><span>реңк</span></li>
+            <li><strong>12 сағ</strong><span>төзімділік</span></li>
+            <li><strong>100%</strong><span>cruelty-free</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="blob" id="blob"></div>
+          <div class="lipstick" aria-hidden="true">
+            <div class="lipstick__bullet" id="bullet"></div>
+            <div class="lipstick__cap"></div>
+            <div class="lipstick__body"></div>
+          </div>
+          <div class="shade-card">
+            <p class="shade-card__label">Ерін далабы</p>
+            <p class="shade-card__name" id="shadeName">Rose Petal</p>
+            <div class="swatches" id="swatches" role="radiogroup" aria-label="Реңк таңдау">
+              <button class="swatch is-active" role="radio" aria-checked="true" data-color="#d4577a" data-name="Rose Petal" style="--c:#d4577a" aria-label="Rose Petal"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-color="#b5303f" data-name="Cherry Silk" style="--c:#b5303f" aria-label="Cherry Silk"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-color="#c4806a" data-name="Nude Honey" style="--c:#c4806a" aria-label="Nude Honey"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-color="#7d2a4a" data-name="Berry Night" style="--c:#7d2a4a" aria-label="Berry Night"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-color="#e0795a" data-name="Coral Sun" style="--c:#e0795a" aria-label="Coral Sun"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Ерін</span><span>✦</span><span>Көз</span><span>✦</span><span>Бет</span><span>✦</span><span>Тырнақ</span><span>✦</span>
+        <span>Ерін</span><span>✦</span><span>Көз</span><span>✦</span><span>Бет</span><span>✦</span><span>Тырнақ</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- Collections -->
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Коллекциялар</p>
+          <h2>Әр бейнеге — өз таңдауы</h2>
+        </div>
+        <div class="grid grid--4">
+          <a href="#bestsellers" class="card cat reveal" style="--a:#f6d5dc;--b:#e9a3b5">
+            <span class="cat__icon">💄</span>
+            <h3>Ерін</h3>
+            <p>Далап, блеск, карандаш</p>
+          </a>
+          <a href="#bestsellers" class="card cat reveal" style="--a:#e6dcf3;--b:#b9a2dc">
+            <span class="cat__icon">👁️</span>
+            <h3>Көз</h3>
+            <p>Көлеңке, тушь, подводка</p>
+          </a>
+          <a href="#bestsellers" class="card cat reveal" style="--a:#fbe6d4;--b:#f0b98f">
+            <span class="cat__icon">✨</span>
+            <h3>Бет</h3>
+            <p>Тон, пудра, румяна</p>
+          </a>
+          <a href="#bestsellers" class="card cat reveal" style="--a:#d8ece4;--b:#8fc7b0">
+            <span class="cat__icon">💅</span>
+            <h3>Тырнақ</h3>
+            <p>Гель-лак, күтім</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bestsellers -->
+    <section class="section section--tint" id="bestsellers">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Хиттер</p>
+          <h2>Ең көп таңдалатындар</h2>
+        </div>
+        <div class="grid grid--3">
+          <article class="card product reveal">
+            <div class="product__img" style="--c1:#d4577a;--c2:#f4b6c6"><span class="tag">Хит</span><i class="shape shape--lip"></i></div>
+            <h3>Velvet Matte далабы</h3>
+            <p class="muted">Барқыт мәтті, 12 сағат төзімді</p>
+            <div class="product__foot"><span class="price">7 900 ₸</span><button class="btn btn--small add" data-name="Velvet Matte далабы">Себетке</button></div>
+          </article>
+          <article class="card product reveal">
+            <div class="product__img" style="--c1:#8f6bc4;--c2:#e2d2f5"><span class="tag">Жаңа</span><i class="shape shape--eye"></i></div>
+            <h3>Stardust көз бояуы палеткасы</h3>
+            <p class="muted">12 реңк: мәтті және шиммер</p>
+            <div class="product__foot"><span class="price">12 500 ₸</span><button class="btn btn--small add" data-name="Stardust палеткасы">Себетке</button></div>
+          </article>
+          <article class="card product reveal">
+            <div class="product__img" style="--c1:#e0a06a;--c2:#fbe3cc"><i class="shape shape--face"></i></div>
+            <h3>Second Skin тон кремі</h3>
+            <p class="muted">Жеңіл жабын, табиғи жарқыл</p>
+            <div class="product__foot"><span class="price">9 800 ₸</span><button class="btn btn--small add" data-name="Second Skin тон кремі">Себетке</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section" id="why">
+      <div class="container why">
+        <div class="why__intro reveal">
+          <p class="eyebrow">Неге Lumé</p>
+          <h2>Сұлулық — күтімнен басталады</h2>
+          <p class="lead">Біз құрамына мұқият қарап, теріге жайлы формулалар жасаймыз.</p>
+        </div>
+        <ul class="why__list">
+          <li class="reveal"><span class="num">01</span><div><h3>Қауіпсіз құрам</h3><p>Парабенсіз, дерматологиялық тексеруден өткен.</p></div></li>
+          <li class="reveal"><span class="num">02</span><div><h3>Төзімділік</h3><p>Таңертеңнен кешке дейін жайлы әрі өзгермейді.</p></div></li>
+          <li class="reveal"><span class="num">03</span><div><h3>Жануарларға зиянсыз</h3><p>Жануарларға тестілеусіз, vegan-friendly формулалар.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section section--tint" id="reviews">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Пікірлер</p>
+          <h2>Клиенттеріміз не дейді</h2>
+        </div>
+        <div class="slider reveal" id="slider">
+          <div class="slide is-active">
+            <p>«Далап күні бойы кетпейді, ерін құрғамайды. Енді тек Lumé қолданамын!»</p>
+            <span>— Айгерім, Алматы</span>
+          </div>
+          <div class="slide">
+            <p>«Тон кремі өте жеңіл, теріге табиғи көрінеді. Реңкті оңай таптым.»</p>
+            <span>— Дана, Астана</span>
+          </div>
+          <div class="slide">
+            <p>«Көз бояуы палеткасындағы түстер керемет, тез жағылады және жарқырайды.»</p>
+            <span>— Томирис, Қызылорда</span>
+          </div>
+          <div class="slider__dots" id="dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscribe -->
+    <section class="section" id="subscribe">
+      <div class="container">
+        <div class="cta reveal">
+          <h2>Алғашқы тапсырысқа −10%</h2>
+          <p>Жаңалықтар мен жеңілдіктерге жазылыңыз.</p>
+          <form class="form" id="form" novalidate>
+            <input type="email" id="email" placeholder="Email мекенжайыңыз" aria-label="Email" required>
+            <button type="submit" class="btn btn--light">Жазылу</button>
+          </form>
+          <p class="form__msg" id="formMsg" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo">Lumé</a>
+      <p>© 2026 Lumé Cosmetics. Барлық құқықтар қорғалған.</p>
+      <div class="footer__links"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+"use strict";
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+/* Sticky header shadow */
+const header = $("#header");
+const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* Mobile menu */
+const burger = $("#burger");
+const nav = $("#nav");
+function setMenu(open) {
+  nav.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", String(open));
+}
+burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+$$("a", nav).forEach(a => a.addEventListener("click", () => setMenu(false)));
+
+/* Toast */
+const toast = $("#toast");
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+/* Shade picker */
+const bullet = $("#bullet");
+const blob = $("#blob");
+const shadeName = $("#shadeName");
+$$(".swatch").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $$(".swatch").forEach(b => {
+      b.classList.remove("is-active");
+      b.setAttribute("aria-checked", "false");
+    });
+    btn.classList.add("is-active");
+    btn.setAttribute("aria-checked", "true");
+    const color = btn.dataset.color;
+    bullet.style.background = color;
+    blob.style.background = color;
+    shadeName.textContent = btn.dataset.name;
+    document.documentElement.style.setProperty("--accent", color);
+  });
+});
+
+/* Cart */
+let count = 0;
+const cartCount = $("#cartCount");
+$$(".add").forEach(btn => {
+  btn.addEventListener("click", () => {
+    count++;
+    cartCount.textContent = count;
+    cartCount.classList.add("bump");
+    setTimeout(() => cartCount.classList.remove("bump"), 200);
+    showToast(`«${btn.dataset.name}» себетке қосылды`);
+  });
+});
+$("#cartBtn").addEventListener("click", () => {
+  showToast(count ? `Себетте ${count} өнім бар` : "Себет бос");
+});
+
+/* Reviews slider */
+const slides = $$(".slide");
+const dotsWrap = $("#dots");
+let current = 0, timer;
+slides.forEach((_, i) => {
+  const d = document.createElement("button");
+  d.className = "dot";
+  d.setAttribute("aria-label", `Пікір ${i + 1}`);
+  d.addEventListener("click", () => { go(i); restart(); });
+  dotsWrap.appendChild(d);
+});
+const dots = $$(".dot");
+function go(i) {
+  current = (i + slides.length) % slides.length;
+  slides.forEach((s, n) => s.classList.toggle("is-active", n === current));
+  dots.forEach((d, n) => d.classList.toggle("is-active", n === current));
+}
+function restart() {
+  clearInterval(timer);
+  timer = setInterval(() => go(current + 1), 5000);
+}
+go(0);
+restart();
+
+/* Subscribe form */
+const form = $("#form");
+const email = $("#email");
+const msg = $("#formMsg");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+  msg.textContent = ok ? "Рақмет! Промокод поштаңызға жіберіледі ✨" : "Дұрыс email енгізіңіз";
+  if (ok) form.reset();
+});
+
+/* Reveal on scroll */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add("visible");
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+$$(".reveal").forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 4) * 80}ms`;
+  io.observe(el);
+});
+</script>
+</body>
+</html>
