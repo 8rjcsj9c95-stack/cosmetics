@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumé — декоративті косметика</title>
+  <meta name="description" content="Lumé — күнделікті сән мен ерекше сәттерге арналған декоративті косметика: ерін далабы, көз бояуы, тон кремі және тырнақ лагы.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">Lumé</a>
+      <nav class="nav" id="nav" aria-label="Негізгі мәзір">
+        <a href="#collections">Коллекциялар</a>
+        <a href="#bestsellers">Хиттер</a>
+        <a href="#why">Артықшылықтар</a>
+        <a href="#reviews">Пікірлер</a>
+        <a href="#subscribe">Байланыс</a>
+      </nav>
+      <div class="header__actions">
+        <button class="cart" id="cartBtn" aria-label="Себет">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart__count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Мәзірді ашу" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text reveal">
+          <p class="eyebrow">Жаңа коллекция · Қыс 2026</p>
+          <h1>Өз реңкіңді <em>тап</em>, өзіңше жарқыра</h1>
+          <p class="lead">Lumé — жұмсақ текстурасы бар, күні бойы төзімді декоративті косметика. Қатаң ережесіз, тек сенің стиліңе арналған.</p>
+          <div class="hero__cta">
+            <a href="#bestsellers" class="btn btn--primary">Таңдау</a>
+            <a href="#collections" class="btn btn--ghost">Коллекциялар</a>
+          </div>
+          <ul class="stats">
+            <li><strong>40+</strong><span>реңк</span></li>
+            <li><strong>12 сағ</strong><span>төзімділік</span></li>
+            <li><strong>100%</strong><span>cruelty-free</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="blob" id="blob"></div>
+          <div class="lipstick" aria-hidden="true">
+            <div class="lipstick__bullet" id="bullet"></div>
+            <div class="lipstick__cap"></div>
+            <div class="lipstick__body"></div>
+          </div>
+          <div class="shade-card">
+            <p class="shade-card__label">Ерін далабы</p>
+            <p class="shade-card__name" id="shadeName">Rose Petal</p>
+            <div class="swatches" id="swatches" role="radiogroup" aria-label="Реңк таңдау">
+              <button class="swatch is-active" role="radio" aria-checked="true" data-color="#d4577a" data-name="Rose Petal" style="--c:#d4577a" aria-label="Rose Petal"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-color="#b5303f" data-name="Cherry Silk" style="--c:#b5303f" aria-label="Cherry Silk"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-color="#c4806a" data-name="Nude Honey" style="--c:#c4806a" aria-label="Nude Honey"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-color="#7d2a4a" data-name="Berry Night" style="--c:#7d2a4a" aria-label="Berry Night"></button>
+              <button class="swatch" role="radio" aria-checked="false" data-color="#e0795a" data-name="Coral Sun" style="--c:#e0795a" aria-label="Coral Sun"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Ерін</span><span>✦</span><span>Көз</span><span>✦</span><span>Бет</span><span>✦</span><span>Тырнақ</span><span>✦</span>
+        <span>Ерін</span><span>✦</span><span>Көз</span><span>✦</span><span>Бет</span><span>✦</span><span>Тырнақ</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- Collections -->
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Коллекциялар</p>
+          <h2>Әр бейнеге — өз таңдауы</h2>
+        </div>
+        <div class="grid grid--4">
+          <a href="#bestsellers" class="card cat reveal" style="--a:#f6d5dc;--b:#e9a3b5">
+            <span class="cat__icon">💄</span>
+            <h3>Ерін</h3>
+            <p>Далап, блеск, карандаш</p>
+          </a>
+          <a href="#bestsellers" class="card cat reveal" style="--a:#e6dcf3;--b:#b9a2dc">
+            <span class="cat__icon">👁️</span>
+            <h3>Көз</h3>
+            <p>Көлеңке, тушь, подводка</p>
+          </a>
+          <a href="#bestsellers" class="card cat reveal" style="--a:#fbe6d4;--b:#f0b98f">
+            <span class="cat__icon">✨</span>
+            <h3>Бет</h3>
+            <p>Тон, пудра, румяна</p>
+          </a>
+          <a href="#bestsellers" class="card cat reveal" style="--a:#d8ece4;--b:#8fc7b0">
+            <span class="cat__icon">💅</span>
+            <h3>Тырнақ</h3>
+            <p>Гель-лак, күтім</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bestsellers -->
+    <section class="section section--tint" id="bestsellers">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Хиттер</p>
+          <h2>Ең көп таңдалатындар</h2>
+        </div>
+        <div class="grid grid--3">
+          <article class="card product reveal">
+            <div class="product__img" style="--c1:#d4577a;--c2:#f4b6c6"><span class="tag">Хит</span><i class="shape shape--lip"></i></div>
+            <h3>Velvet Matte далабы</h3>
+            <p class="muted">Барқыт мәтті, 12 сағат төзімді</p>
+            <div class="product__foot"><span class="price">7 900 ₸</span><button class="btn btn--small add" data-name="Velvet Matte далабы">Себетке</button></div>
+          </article>
+          <article class="card product reveal">
+            <div class="product__img" style="--c1:#8f6bc4;--c2:#e2d2f5"><span class="tag">Жаңа</span><i class="shape shape--eye"></i></div>
+            <h3>Stardust көз бояуы палеткасы</h3>
+            <p class="muted">12 реңк: мәтті және шиммер</p>
+            <div class="product__foot"><span class="price">12 500 ₸</span><button class="btn btn--small add" data-name="Stardust палеткасы">Себетке</button></div>
+          </article>
+          <article class="card product reveal">
+            <div class="product__img" style="--c1:#e0a06a;--c2:#fbe3cc"><i class="shape shape--face"></i></div>
+            <h3>Second Skin тон кремі</h3>
+            <p class="muted">Жеңіл жабын, табиғи жарқыл</p>
+            <div class="product__foot"><span class="price">9 800 ₸</span><button class="btn btn--small add" data-name="Second Skin тон кремі">Себетке</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section" id="why">
+      <div class="container why">
+        <div class="why__intro reveal">
+          <p class="eyebrow">Неге Lumé</p>
+          <h2>Сұлулық — күтімнен басталады</h2>
+          <p class="lead">Біз құрамына мұқият қарап, теріге жайлы формулалар жасаймыз.</p>
+        </div>
+        <ul class="why__list">
+          <li class="reveal"><span class="num">01</span><div><h3>Қауіпсіз құрам</h3><p>Парабенсіз, дерматологиялық тексеруден өткен.</p></div></li>
+          <li class="reveal"><span class="num">02</span><div><h3>Төзімділік</h3><p>Таңертеңнен кешке дейін жайлы әрі өзгермейді.</p></div></li>
+          <li class="reveal"><span class="num">03</span><div><h3>Жануарларға зиянсыз</h3><p>Жануарларға тестілеусіз, vegan-friendly формулалар.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section section--tint" id="reviews">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Пікірлер</p>
+          <h2>Клиенттеріміз не дейді</h2>
+        </div>
+        <div class="slider reveal" id="slider">
+          <div class="slide is-active">
+            <p>«Далап күні бойы кетпейді, ерін құрғамайды. Енді тек Lumé қолданамын!»</p>
+            <span>— Айгерім, Алматы</span>
+          </div>
+          <div class="slide">
+            <p>«Тон кремі өте жеңіл, теріге табиғи көрінеді. Реңкті оңай таптым.»</p>
+            <span>— Дана, Астана</span>
+          </div>
+          <div class="slide">
+            <p>«Көз бояуы палеткасындағы түстер керемет, тез жағылады және жарқырайды.»</p>
+            <span>— Томирис, Қызылорда</span>
+          </div>
+          <div class="slider__dots" id="dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscribe -->
+    <section class="section" id="subscribe">
+      <div class="container">
+        <div class="cta reveal">
+          <h2>Алғашқы тапсырысқа −10%</h2>
+          <p>Жаңалықтар мен жеңілдіктерге жазылыңыз.</p>
+          <form class="form" id="form" novalidate>
+            <input type="email" id="email" placeholder="Email мекенжайыңыз" aria-label="Email" required>
+            <button type="submit" class="btn btn--light">Жазылу</button>
+          </form>
+          <p class="form__msg" id="formMsg" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo">Lumé</a>
+      <p>© 2026 Lumé Cosmetics. Барлық құқықтар қорғалған.</p>
+      <div class="footer__links"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
